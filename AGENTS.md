@@ -9,13 +9,14 @@ from its section 14.3 per session and do not go beyond that ticket's scope.
 
 ## Git and PR rules
 - Never merge a PR. Never push to main. Never force-push a shared branch. Never deploy.
+- At most 2 open PRs at the same time in this repo. If 2 are open, do not open a third; report it.
 - Work in your own worktree: `git worktree add ../.worktrees/dronegrowup-life-tNN -b feat/life-tNN-<slug> origin/main`.
   Do not edit files in another worktree or in the main checkout.
 - One ticket = one branch = one PR against `main` (no other base; stacked PRs are not allowed).
   Start a ticket only when the tickets it depends on are merged into main. If told to bundle consecutive
   tickets, keep one commit per ticket in one PR.
-- PR title: `life TNN: <ticket title>`. PR body: what changed, the acceptance checks with their output,
-  anything you could not do. Do not include secrets or personal data.
+- PR title: `life TNN: <ticket title>`, in Korean. PR body in Korean, opening with `## Why`, then what changed,
+  the acceptance checks with their output, anything you could not do. Do not include secrets or personal data.
 - If a command is denied by a permission rule, stop that step and report the denial as it is.
 
 ## Engine rules (src/life)
@@ -46,4 +47,18 @@ from its section 14.3 per session and do not go beyond that ticket's scope.
 - The platform client uses the new pilotgrowup-v2 leaderboard; NalidaGame server changes are a separate order.
 - Also run the ticket's own commands listed in its "검증" line and paste their summary lines in the PR body.
 - After changing a balance number: run the simulation and update the tables in docs/design.md.
+- Review risk-scaled with Codex: a small docs or data change needs none; an engine, balance or UI change gets a
+  read-only Codex review of the PR diff before hand-back.
+- Heavy commands (`npm run verify`, `simulate:life`, browser and playtest gates) run one at a time through
+  `~/.local/bin/heavy-lock -- <command>`. Timed checks need a quiet machine: run nothing else heavy meanwhile.
 - Tests: `tests/life-*.test.ts`, run by `npm test` (node --test). New rule = new test.
+
+## Shared game rules
+These rules apply to every game repo (DroneSurviver, DroneGrowup, DroneDeliver, NalidaGame) and to any game added later.
+- The same PR rules in every game: at most 2 open PRs at the same time per repo; one ticket = one branch = one PR
+  against `main`; stacked PRs are forbidden; never merge; never deploy.
+- PR title and body in Korean, body opens with `## Why`.
+- Every game has `npm run verify` as the one aggregate check (typecheck, build, tests, game gates). Run it before a PR.
+- Review is risk-scaled with Codex; heavy commands go through `~/.local/bin/heavy-lock`.
+- A game added later: its first PR must add AGENTS.md (this rule set), a `verify` command and CI.
+- A game's own numbers (seeds, balance tables, timing bands, size limits) belong to that game; this shared set never changes them.
